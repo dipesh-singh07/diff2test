@@ -133,6 +133,7 @@ def test_go_framework_selects_colocated_go_tests() -> None:
     profile = select_profile("go")
     assert profile == load_profile("go-testing")
     assert profile.language == profile.framework == "go"
+    assert {"t.Skip(", "t.SkipNow("} <= set(profile.forbidden_patterns)
     assert profile.test_dir == "."
     assert profile.test_file_pattern.format(stem="parser") == "parser_test.go"
     assert "**/*_test.go" in profile.example_globs

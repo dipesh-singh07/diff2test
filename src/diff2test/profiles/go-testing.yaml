@@ -13,4 +13,6 @@ instructions: |
   and report the input, actual result and expected result on failure.
 forbidden_patterns:
   - "if true {"
+  - "t.Skip("
+  - "t.SkipNow("
 min_assertions: 1
